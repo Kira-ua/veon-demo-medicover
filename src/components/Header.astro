@@ -1,0 +1,53 @@
+---
+// White sticky header, separate from the hero (R-215). Desktop: logo, 6 anchors, phone.
+// Narrow screens: logo, «Подзвонити» with a label (not a bare icon), burger → full-screen menu.
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { NAV, PHONE } from "../data/site";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<header class="site-header" data-rec="R-215,R-509,R-505">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="Medicover — на початок сторінки">
+      <img src={`${base}brand/medicover-logo-color.svg`} alt="Medicover" width="164" height="32" />
+    </a>
+    <nav class="site-nav" aria-label="Розділи головної">
+      <ul>
+        {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--navy btn--header-phone" href={PHONE.href} data-rec="R-202">
+      <Icon name="phone" size={20} />
+      <span class="phone-full">{PHONE.display}</span>
+      <span class="phone-short">Подзвонити</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+      <Icon name="menu" size={24} class="menu-toggle__open" />
+      <Icon name="close" size={24} class="menu-toggle__close" />
+      <span class="visually-hidden">Меню</span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="container mobile-menu__inner">
+      <nav aria-label="Меню">
+        <ul class="mobile-menu__anchors">
+          {NAV.map((item) => <li><a href={item.href}>{item.label}<Icon name="arrow" size={20} /></a></li>)}
+        </ul>
+      </nav>
+      <a class="mobile-menu__phone" href={PHONE.href}>
+        <span class="mobile-menu__number">{PHONE.display}</span>
+        <span class="mobile-menu__note">{PHONE.note}, один номер для всіх центрів</span>
+      </a>
+      <div class="mobile-menu__soon">
+        <p>Незабаром</p>
+        <ul>
+          <li><FutureLink focusable={false}>Лікарі</FutureLink></li>
+          <li><FutureLink focusable={false}>Усі послуги</FutureLink></li>
+          <li><FutureLink focusable={false}>Про нас</FutureLink></li>
+          <li><FutureLink focusable={false}>Партнерам</FutureLink></li>
+          <li><FutureLink focusable={false}>RU</FutureLink></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>

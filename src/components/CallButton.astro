@@ -1,0 +1,19 @@
+---
+// The one action of the page: call the free line. Variants follow concept.md «Правила»:
+// orange fill only on navy and white; navy fill on #EDF2F8 / #FFF0E0.
+import Icon from "./Icon.astro";
+import { PHONE } from "../data/site";
+interface Props { variant?: "orange" | "navy" | "big"; label?: string; class?: string; rec?: string; }
+const { variant = "navy", label, class: cls, rec } = Astro.props;
+---
+<a class:list={["btn", "btn--call", `btn--${variant}`, cls]} href={PHONE.href} data-rec={rec}>
+  <Icon name="phone" size={variant === "big" ? 26 : 20} />
+  {variant === "big" ? (
+    <span class="btn__stack">
+      <span class="btn__number">{PHONE.display}</span>
+      <span class="btn__note">{PHONE.note}</span>
+    </span>
+  ) : (
+    <span>{label ?? `Подзвонити ${PHONE.display}`}</span>
+  )}
+</a>

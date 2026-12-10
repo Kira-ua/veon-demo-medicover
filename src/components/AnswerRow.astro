@@ -1,0 +1,11 @@
+---
+// «Рядок відповіді»: every content block ends with where/when/how much + the call.
+import CallButton from "./CallButton.astro";
+interface Props { variant?: "orange" | "navy"; class?: string; }
+const { variant = "navy", class: cls } = Astro.props;
+---
+<div class:list={["answer-row", cls]}>
+  <p class="answer-row__text"><slot /></p>
+  <CallButton variant={variant} />
+  <div class="answer-row__more"><slot name="more" /></div>
+</div>

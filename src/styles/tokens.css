@@ -1,0 +1,78 @@
+/* Hallmark · shape: answer-sentence (речення-маршрут + блоки-відповіді) · genre: editorial · theme: custom · job: book · idea: "Говоримо словами пацієнта — відповідаємо фактами" · vibe: "спокійно, точно, по-людськи, без реклами"
+ * paper: #FFFFFF · accent: #E57317 · display: Spectral · body: Nunito Sans · hero: navy-екран, H1 угорі ліворуч, номер-кнопка внизу праворуч, без фото · nav: біла sticky-шапка, 6 якорів + номер · footer: navy, великий номер, e-mail, соцмережі, юрдані · surface: absolute · imagery: none · signature: речення «Мені потрібен…» з п'ятьма продовженнями, кожна відповідь закінчується цифрою
+ * axes: light/roman-serif/chromatic-orange · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (фото клієнта немає), компенсовано кольоровими полями, типографікою і великими цифрами фактів */
+/* Hallmark · waive 7b · paper #FFFFFF у concept.md §5 «Палітра» · Medicover paper is white by the approved concept: white paper with navy fields keeps navy text at 15.3:1 and avoids the cream themes */
+/* Hallmark · waive 39b · .btn--big у concept.md §5 (hero: кнопка з двома рядками) · Medicover hero call button holds the free number and its note on two lines, so it stands taller than one-line controls */
+/* Hallmark · answered F4 · concept.md §5 «Палітра»: Medicover call button is orange only on navy and white, navy on the warm and surface fields; both are the same free call, never two competing actions */
+/* Client design tokens — from design/concept.md (veon-concept: colors, fonts). */
+
+@font-face { font-family: "Spectral"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/spectral-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Spectral"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/spectral-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Spectral"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/spectral-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Spectral"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/spectral-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../fonts/nunito-sans-cyrillic-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../fonts/nunito-sans-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Metric-adjusted fallbacks: less layout shift while the web fonts load. */
+@font-face { font-family: "Spectral Fallback"; src: local("Georgia"), local("Times New Roman"); size-adjust: 104%; ascent-override: 90%; descent-override: 26%; }
+@font-face { font-family: "Nunito Sans Fallback"; src: local("Arial"), local("Helvetica"); size-adjust: 101%; ascent-override: 100%; descent-override: 35%; }
+
+:root {
+  /* Colour — roles from concept.md §5 «Палітра» */
+  --color-navy: #0B244C;          /* dark fields, body text */
+  --color-blue: #004896;          /* Medicover blue: links, tabs, «today», focus on light */
+  --color-orange: #E57317;        /* «free for you»: call button fill on navy/white, NSZU marks */
+  --color-orange-text: #A34A00;   /* the word «безоплатно» in text on light */
+  --color-paper: #FFFFFF;
+  --color-surface: #EDF2F8;       /* centers, patients */
+  --color-warm: #FFF0E0;          /* free */
+  --color-muted: #4A5873;         /* captions on light */
+  --color-muted-dark: #B8C6DD;    /* captions on navy */
+  --color-line: #CBD5E3;          /* decorative dividers */
+  /* Derived states (contrast checked: navy on orange-hover 6.45:1, white on blue 8.87:1) */
+  --color-orange-hover: #F2903F;
+  --color-line-dark: #3A5079;     /* dividers on navy, decorative */
+
+  --color-bg: var(--color-paper);
+  --color-text: var(--color-navy);
+  --color-accent: var(--color-orange);
+  --color-focus: var(--color-blue);
+
+  /* Type */
+  --font-display: "Spectral", "Spectral Fallback", Georgia, serif;
+  --font-body: "Nunito Sans", "Nunito Sans Fallback", Arial, sans-serif;
+  --fs-h1: clamp(2.125rem, 1.35rem + 3.3vw, 4rem);        /* 34 → 64 */
+  --fs-h2: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);     /* 30 → 44 */
+  --fs-phrase: clamp(1.625rem, 1.26rem + 1.55vw, 2.5rem); /* 26 → 40 */
+  --fs-figure: clamp(2.25rem, 1.7rem + 2.3vw, 3.5rem);    /* 36 → 56 */
+  --fs-h3: clamp(1.25rem, 1.18rem + .3vw, 1.375rem);      /* 20 → 22 */
+  --fs-body: clamp(1.0625rem, 1.03rem + .14vw, 1.125rem); /* 17 → 18 */
+  --fs-small: .9375rem;                                   /* 15 */
+  --lh-h1: 1.1;
+  --lh-h2: 1.15;
+  --lh-phrase: 1.28;
+
+  /* Space — 8-pt rhythm */
+  --s-1: .5rem;  --s-2: 1rem;  --s-3: 1.5rem;  --s-4: 2rem;
+  --s-5: 3rem;   --s-6: 4.5rem; --s-7: 7rem;
+  --section-y: clamp(4rem, 2.4rem + 6.6vw, 7rem);         /* 64 → 112 */
+  --section-y-slow: clamp(5rem, 3rem + 8.2vw, 9rem);      /* 80 → 144 */
+  --gutter: clamp(1.25rem, .6rem + 2.6vw, 3rem);          /* 20 → 48 */
+  --gap: 1.5rem;
+  --container: 1240px;
+  --space: var(--gutter);
+
+  /* Shape */
+  --radius: 6px;
+  --radius-panel: 12px;
+  --border: 1px solid var(--color-line);
+  --header-h: 72px;
+  --tap: 44px;
+  --callbar-h: 72px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 150ms;
+  --dur-press: 120ms;
+}

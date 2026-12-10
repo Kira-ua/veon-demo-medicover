@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import CallButton from "../components/CallButton.astro";
+import "../styles/home.css";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Base lang="uk" title="Сторінку не знайдено — Medicover Україна" description="Сторінку не знайдено. Поверніться на головну Medicover або зателефонуйте 0 800 305 911.">
+  <header slot="header" class="site-header">
+    <div class="container site-header__bar">
+      <a class="site-header__logo" href={base} aria-label="Medicover — на головну">
+        <img src={`${base}brand/medicover-logo-color.svg`} alt="Medicover" width="164" height="32" />
+      </a>
+    </div>
+  </header>
+  <section class="hero" aria-labelledby="nf-title">
+    <div class="container hero__grid">
+      <h1 class="hero__title" id="nf-title">Такої сторінки немає</h1>
+      <p class="hero__lead">Можливо, адреса змінилася. Почніть з головної або зателефонуйте — підкажемо найближчий центр.</p>
+      <div class="hero__actions">
+        <CallButton variant="big" class="hero__call" />
+        <a class="btn btn--outline-light" href={base}>На головну</a>
+      </div>
+    </div>
+  </section>
+</Base>

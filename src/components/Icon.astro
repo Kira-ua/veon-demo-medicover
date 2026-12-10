@@ -1,0 +1,15 @@
+---
+// Minimal inline SVG icon set (replaces Font Awesome, R-505). Line icons, 1.5 px, currentColor.
+interface Props { name: "phone" | "arrow" | "pin" | "menu" | "close" | "mail" | "instagram" | "youtube"; size?: number; class?: string; }
+const { name, size = 22, class: cls } = Astro.props;
+---
+<svg class:list={["icon", cls]} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === "phone" && <path d="M5.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 7.2 7.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2Z" />}
+  {name === "arrow" && <><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></>}
+  {name === "pin" && <><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></>}
+  {name === "menu" && <><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></>}
+  {name === "close" && <><path d="M6 6l12 12" /><path d="M18 6 6 18" /></>}
+  {name === "mail" && <><rect x="3.5" y="5.5" width="17" height="13" rx="1.5" /><path d="m4 7 8 6 8-6" /></>}
+  {name === "instagram" && <><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" /></>}
+  {name === "youtube" && <><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" /><path d="m10 9.2 5 2.8-5 2.8Z" /></>}
+</svg>

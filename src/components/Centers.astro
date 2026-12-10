@@ -1,0 +1,60 @@
+---
+// Centers by city (R-205): tabs west → east, Lviv open by default. Without JS every city is visible as a list.
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { CENTERS, CITIES, DAYS, PHONE, mapHref } from "../data/site";
+---
+<div class="centers" data-centers>
+  <div class="tabs" role="tablist" aria-label="Місто" hidden>
+    {CITIES.map((c) => (
+      <button class="tabs__tab" type="button" role="tab" id={`tab-${c.id}`} aria-controls={`panel-${c.id}`}
+        aria-selected={c.id === "lviv" ? "true" : "false"} tabindex={c.id === "lviv" ? 0 : -1} data-city={c.id}>
+        {c.name}{c.count > 1 && <span class="tabs__count">&nbsp;({c.count})</span>}
+      </button>
+    ))}
+    <span class="tabs__indicator" aria-hidden="true"></span>
+  </div>
+
+  {CITIES.map((c) => {
+    const list = CENTERS.filter((x) => x.city === c.id);
+    return (
+      <div class="city-panel" id={`panel-${c.id}`} role="tabpanel" aria-labelledby={`tab-${c.id}`} data-panel={c.id} data-count={list.length}>
+        <p class="city-panel__name">{c.name}</p>
+        <div class="city-panel__grid">
+          {list.map((center) => (
+            <article class="center">
+              <h3 class="center__address">{center.street}</h3>
+              <p class="center__city">{center.cityName}</p>
+              <table class="hours">
+                <caption class="visually-hidden">Години роботи: {center.cityName}, {center.street}</caption>
+                <tbody>
+                  {center.hours.map((hrs, i) => (
+                    <tr data-day={i}>
+                      <th scope="row">{DAYS[i]}<span class="hours__today"> сьогодні</span></th>
+                      <td>{hrs ? `${hrs[0]}–${hrs[1]}` : "вихідний"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {center.features.length > 0 && (
+                <div class="center__features">
+                  <h4>Що є в центрі</h4>
+                  <ul>{center.features.map((f) => <li>{f}</li>)}</ul>
+                </div>
+              )}
+              <div class="center__actions">
+                <a class="text-link" href={mapHref(center.geo)} target="_blank" rel="noopener">
+                  <Icon name="pin" size={20} /><span>Маршрут на карті</span>
+                </a>
+                <a class="text-link" href={PHONE.href}>
+                  <Icon name="phone" size={20} /><span class="num">{PHONE.display}</span>
+                </a>
+                <FutureLink>Сторінка центру</FutureLink>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    );
+  })}
+</div>

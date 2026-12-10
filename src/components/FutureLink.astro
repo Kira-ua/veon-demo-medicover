@@ -1,0 +1,13 @@
+---
+// A future page that is not built in the demo yet (menu item, button, card, footer link).
+// Renders an inactive element with a short note instead of a link: never point it to the client's current site.
+// `note` is written in the project language: «Розділ у розробці».
+// `focusable={false}` for secondary lists (footer columns, menu «Незабаром»): one tab stop less, the note is still read.
+interface Props { note?: string; class?: string; focusable?: boolean; }
+const { note = "Розділ у розробці", class: cls, focusable = true } = Astro.props;
+---
+<span class:list={["future-link", cls]} role="link" aria-disabled="true" tabindex={focusable ? 0 : undefined}>
+  <span class="future-link__text"><slot /></span>
+  <span class="future-link__note" aria-hidden="true">{note}</span>
+  <span class="visually-hidden">({note})</span>
+</span>
